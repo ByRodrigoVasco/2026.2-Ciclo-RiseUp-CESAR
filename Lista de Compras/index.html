@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+
+    <title>Lista de Compras</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="#" class="back">
+          <img src="./assets/arrow-left.svg" alt="" />
+          Voltar
+        </a>
+        <h1>Compras da semana</h1>
+      </header>
+
+      <form>
+        <input
+          type="text"
+          id="new-item"
+          placeholder="Adicione um novo item"
+          autocomplete="off"
+        />
+        <button type="submit">Adicionar item</button>
+      </form>
+
+      <ul id="list">
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span>Pão de forma</span>
+          </label>
+          <button class="remove" title="Remover item">
+            <img src="./assets/trash.svg" alt="Remover item" />
+          </button>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span>Café preto</span>
+          </label>
+          <button class="remove" title="Remover item">
+            <img src="./assets/trash.svg" alt="Remover item" />
+          </button>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span>Suco de laranja</span>
+          </label>
+          <button class="remove" title="Remover item">
+            <img src="./assets/trash.svg" alt="Remover item" />
+          </button>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span>Bolacha</span>
+          </label>
+          <button class="remove" title="Remover item">
+            <img src="./assets/trash.svg" alt="Remover item" />
+          </button>
+        </li>
+      </ul>
+    </main>
+
+    <div id="alert">
+      <img src="./assets/warning.svg" alt="" />
+      <p id="alert-message">O item foi removido da lista</p>
+      <button id="close-alert" title="Fechar alerta">
+        <img src="./assets/close.svg" alt="Fechar" />
+      </button>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
