@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=Inter+Tight:wght@700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style/style.css" />
+
+    <title>Mundo Pet - Agendamento</title>
+  </head>
+  <body>
+    <header class="logo">
+      <img src="./assets/logo.svg" alt="" class="icon" />
+      Mundo pet
+    </header>
+
+    <main>
+      <div class="title">
+        <div>
+          <h1>Sua agenda</h1>
+          <p>Aqui você pode ver todos os clientes e serviços agendados para hoje.</p>
+        </div>
+
+        <label class="input">
+          <img src="./assets/calendar.svg" alt="" class="icon" />
+          <input type="date" id="agenda-date" aria-label="Data da agenda" />
+        </label>
+      </div>
+
+      <section class="period">
+        <h2>
+          <img src="./assets/morning.svg" alt="" class="icon" />
+          Manhã
+          <span>09h-12h</span>
+        </h2>
+        <ul id="morning"></ul>
+      </section>
+
+      <section class="period">
+        <h2>
+          <img src="./assets/afternoon.svg" alt="" class="icon" />
+          Tarde
+          <span>13h-18h</span>
+        </h2>
+        <ul id="afternoon"></ul>
+      </section>
+
+      <section class="period">
+        <h2>
+          <img src="./assets/night.svg" alt="" class="icon" />
+          Noite
+          <span>19h-21h</span>
+        </h2>
+        <ul id="night"></ul>
+      </section>
+    </main>
+
+    <div class="new-appointment">
+      <button type="button" id="open-modal" class="button">Novo agendamento</button>
+    </div>
+
+    <!-- Modal de agendamento -->
+    <dialog id="modal">
+      <form novalidate>
+        <button type="button" id="close-modal" aria-label="Fechar">
+          <img src="./assets/close.svg" alt="" />
+        </button>
+
+        <h2>Agende um atendimento</h2>
+        <p>Preencha os dados do cliente para realizar o agendamento:</p>
+
+        <div class="field">
+          <label for="tutor">Nome do tutor</label>
+          <div class="input">
+            <img src="./assets/user.svg" alt="" class="icon" />
+            <input type="text" id="tutor" placeholder="Helena Souza" autofocus />
+          </div>
+          <small></small>
+        </div>
+
+        <div class="field">
+          <label for="pet">Nome do pet</label>
+          <div class="input">
+            <img src="./assets/paw.svg" alt="" class="icon" />
+            <input type="text" id="pet" placeholder="Cheddar" />
+          </div>
+          <small></small>
+        </div>
+
+        <div class="field">
+          <label for="phone">Telefone</label>
+          <div class="input">
+            <img src="./assets/phone.svg" alt="" class="icon" />
+            <input type="tel" id="phone" placeholder="(00) 0 0000-0000" />
+          </div>
+          <small></small>
+        </div>
+
+        <div class="field">
+          <label for="service">Descrição do serviço</label>
+          <div class="input">
+            <textarea id="service" placeholder="Banho e tosa"></textarea>
+          </div>
+          <small></small>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="date">Data</label>
+            <div class="input">
+              <img src="./assets/calendar.svg" alt="" class="icon" />
+              <input type="date" id="date" />
+            </div>
+            <small></small>
+          </div>
+
+          <div class="field">
+            <label for="time">Hora</label>
+            <div class="input">
+              <img src="./assets/clock.svg" alt="" class="icon" />
+              <input type="time" id="time" />
+            </div>
+            <small></small>
+          </div>
+        </div>
+
+        <button type="submit" class="button">Agendar</button>
+      </form>
+    </dialog>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>
