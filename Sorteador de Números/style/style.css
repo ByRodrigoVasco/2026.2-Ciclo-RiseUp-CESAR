@@ -1,0 +1,522 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+
+  --bg: #050505;
+  --surface: #1F1E25;
+  --surface-hover: #2A2933;
+  --input: #141417;
+  --text: #FFFFFF;
+  --text-soft: #D9D9E0;
+  --text-muted: #8C8C96;
+  --primary: #C58DE7;
+  --border-gradient: linear-gradient(135deg, #9EE3C2 0%, #C58DE7 100%);
+  --error: #F27C7C;
+
+  --title: "Sora", sans-serif;
+  --mono: "Roboto Mono", monospace;
+}
+
+body {
+  min-height: 100vh;
+  padding: 3rem 2rem 2rem;
+
+  /* Fundo preto com o padrão de formas geométricas */
+  background: var(--bg) url("../assets/bg-pattern.svg") repeat;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Cabeçalho com a logo */
+header {
+  max-width: 1200px;
+  margin: 0 auto 6rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  color: var(--text);
+  font-family: var(--title);
+  font-size: 1.375rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+/* Layout principal: duas colunas no desktop */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* Título principal */
+.headline {
+  display: block;
+
+  color: var(--text-soft);
+  font-family: var(--mono);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+h1 {
+  margin: 0.5rem 0 3.5rem;
+
+  font-family: var(--title);
+  font-size: 5.5rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+/* Como funciona (perguntas frequentes) */
+#how-it-works {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 420px;
+}
+
+.faq {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.faq h2 {
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.faq p {
+  color: var(--text-soft);
+  font-size: 0.75rem;
+  margin-top: 0.125rem;
+}
+
+/* Área do sorteio */
+#draw {
+  max-width: 480px;
+}
+
+#draw h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+form > p {
+  color: var(--text-soft);
+  font-size: 0.875rem;
+  margin: 0.25rem 0 2.5rem;
+}
+
+/* Campos de números */
+.fields {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.field {
+  width: 5.5rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.25rem;
+
+  color: var(--text-soft);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+/* Rótulo roxo quando o campo está em foco ou preenchido */
+.field:focus-within label,
+.field:has(input:not(:placeholder-shown)) label {
+  color: var(--primary);
+}
+
+.field input {
+  width: 100%;
+  height: 3.5rem;
+
+  /* Borda transparente que vira gradiente no foco/preenchido */
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  background:
+    linear-gradient(var(--input), var(--input)) padding-box,
+    linear-gradient(var(--input), var(--input)) border-box;
+  outline: 0;
+
+  color: var(--text);
+  font-family: var(--title);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.field input::placeholder {
+  color: #3A3A42;
+}
+
+.field input:focus,
+.field input:not(:placeholder-shown) {
+  background:
+    linear-gradient(var(--input), var(--input)) padding-box,
+    var(--border-gradient) border-box;
+}
+
+.field input.invalid {
+  background:
+    linear-gradient(var(--input), var(--input)) padding-box,
+    linear-gradient(var(--error), var(--error)) border-box;
+}
+
+/* Remove as setinhas do input number */
+.field input::-webkit-outer-spin-button,
+.field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.field input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Botão de alternar (toggle) para não repetir números */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+
+  font-size: 0.875rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch {
+  position: relative;
+  width: 2rem;
+  height: 1.125rem;
+  border-radius: 1rem;
+  background-color: #3A3A42;
+  transition: background-color 0.2s;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background-color: var(--text);
+  transition: transform 0.2s;
+}
+
+.toggle input:checked + .switch {
+  background-color: var(--primary);
+}
+
+.toggle input:checked + .switch::after {
+  transform: translateX(0.875rem);
+}
+
+.toggle input:focus-visible + .switch {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Mensagem de erro */
+#error {
+  min-height: 1.25rem;
+  margin: 0.75rem 0;
+
+  color: var(--error);
+  font-size: 0.875rem;
+}
+
+/* Botões */
+.button {
+  width: 100%;
+  height: 3.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  border: none;
+  border-radius: 0.5rem;
+  background-color: var(--surface);
+
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.button span {
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.button:hover {
+  background-color: var(--surface-hover);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.link {
+  display: block;
+  margin: 1rem auto 0;
+
+  border: none;
+  background: none;
+
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.link:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* Resultado: escondido até o primeiro sorteio */
+#result {
+  display: none;
+  text-align: center;
+}
+
+#draw.show-result form {
+  display: none;
+}
+
+#draw.show-result #result {
+  display: block;
+}
+
+#result-count {
+  display: block;
+  margin-top: 0.25rem;
+
+  color: var(--text-soft);
+  font-family: var(--mono);
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+#numbers {
+  list-style: none;
+  min-height: 6rem;
+  margin: 2rem 0 3rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 1.5rem;
+
+  isolation: isolate;
+}
+
+/* Número sorteado */
+#numbers li {
+  position: relative;
+  min-width: 3rem;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--primary);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+
+  animation: number-text 1s ease-out both;
+}
+
+/* Losango roxo que aparece girando atrás do número */
+#numbers li::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 6rem;
+  height: 6rem;
+  border-radius: 1.75rem;
+  background-color: var(--primary);
+
+  animation: diamond 1s ease-out both;
+}
+
+@keyframes diamond {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6) rotate(90deg);
+  }
+}
+
+/* Texto preto sobre o losango e roxo no final */
+@keyframes number-text {
+  0% {
+    opacity: 0;
+    color: var(--bg);
+  }
+  30%,
+  75% {
+    opacity: 1;
+    color: var(--bg);
+  }
+  100% {
+    color: var(--primary);
+  }
+}
+
+/* Rodapé */
+footer {
+  max-width: 1200px;
+  margin: 5rem auto 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+/* Responsivo: tablet e celular */
+@media (max-width: 960px) {
+  header {
+    margin-bottom: 3rem;
+  }
+
+  /* Uma coluna: título, sorteio e depois o "como funciona" */
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  #intro {
+    display: contents;
+  }
+
+  .headline {
+    order: 0;
+  }
+
+  h1 {
+    order: 1;
+    font-size: 3.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  #draw {
+    order: 2;
+    max-width: none;
+  }
+
+  #how-it-works {
+    order: 3;
+    margin-top: 4rem;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 2rem 1.25rem 1.5rem;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .fields {
+    justify-content: space-between;
+  }
+
+  .field {
+    width: auto;
+    flex: 1;
+  }
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  #numbers li,
+  #numbers li::before {
+    animation: none;
+  }
+
+  #numbers li::before {
+    display: none;
+  }
+}

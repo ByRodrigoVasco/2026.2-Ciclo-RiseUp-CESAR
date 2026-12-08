@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&family=Roboto:wght@400;700&family=Sora:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style/style.css" />
+
+    <title>Sorteador de Números</title>
+  </head>
+  <body>
+    <header>
+      <a href="./" class="logo">
+        <img src="./assets/logo.svg" alt="" />
+        Numbers
+      </a>
+    </header>
+
+    <main>
+      <section id="intro">
+        <span class="headline">Online - Gratuito</span>
+        <h1>Sorteador de números</h1>
+
+        <!-- Seção explicando como o sorteador funciona -->
+        <div id="how-it-works">
+          <div class="faq">
+            <img src="./assets/faq-icon.svg" alt="" />
+            <div>
+              <h2>Como funciona o sorteador de números?</h2>
+              <p>
+                O sorteador utiliza um algoritmo de geração aleatória para criar números
+                dentro do intervalo especificado pelo usuário.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq">
+            <img src="./assets/faq-icon.svg" alt="" />
+            <div>
+              <h2>Posso escolher o intervalo dos números?</h2>
+              <p>
+                Sim, você pode definir os valores mínimo e máximo para o intervalo dos
+                números sorteados.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="draw">
+        <!-- Formulário do sorteio -->
+        <form novalidate>
+          <h2>Quero sortear:</h2>
+          <p>
+            Defina o intervalo e a quantidade de números, clique em "Sortear" e veja os
+            resultados na tela. É rápido e fácil!
+          </p>
+
+          <div class="fields">
+            <div class="field">
+              <label for="quantity">Números</label>
+              <input type="number" id="quantity" inputmode="numeric" placeholder="2" />
+            </div>
+
+            <div class="field">
+              <label for="min">De</label>
+              <input type="number" id="min" inputmode="numeric" placeholder="1" />
+            </div>
+
+            <div class="field">
+              <label for="max">Até</label>
+              <input type="number" id="max" inputmode="numeric" placeholder="100" />
+            </div>
+          </div>
+
+          <label class="toggle" for="no-repeat">
+            <input type="checkbox" id="no-repeat" />
+            <span class="switch"></span>
+            Não repetir número
+          </label>
+
+          <p id="error" role="alert"></p>
+
+          <button type="submit" class="button">
+            Sortear
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <!-- Resultado do sorteio -->
+        <div id="result" aria-live="polite">
+          <h2>Resultado do sorteio</h2>
+          <span id="result-count"></span>
+
+          <ul id="numbers"></ul>
+
+          <button type="button" id="draw-again" class="button">
+            Sortear novamente
+            <span class="icon-redo" aria-hidden="true">↻</span>
+          </button>
+          <button type="button" id="back" class="link">Alterar números</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>2026.2 - Ciclo RiseUp CESAR - ByRodrigoVasco</p>
+    </footer>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>
