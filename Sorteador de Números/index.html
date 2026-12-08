@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&family=Roboto:wght@400;700&family=Sora:wght@700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter&family=Roboto+Flex:opsz,wght@8..144,500;8..144,700&family=Roboto+Mono:wght@700&family=Sora:wght@700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -58,7 +58,7 @@
         <!-- Formulário do sorteio -->
         <form novalidate>
           <h2>Quero sortear:</h2>
-          <p>
+          <p class="description">
             Defina o intervalo e a quantidade de números, clique em "Sortear" e veja os
             resultados na tela. É rápido e fácil!
           </p>
@@ -90,7 +90,7 @@
 
           <button type="submit" class="button">
             Sortear
-            <span aria-hidden="true">→</span>
+            <img src="./assets/arrow-right.svg" alt="" />
           </button>
         </form>
 
@@ -103,7 +103,7 @@
 
           <button type="button" id="draw-again" class="button">
             Sortear novamente
-            <span class="icon-redo" aria-hidden="true">↻</span>
+            <img src="./assets/redo.svg" alt="" />
           </button>
           <button type="button" id="back" class="link">Alterar números</button>
         </div>
