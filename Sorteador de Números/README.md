@@ -7,7 +7,7 @@ Site responsivo para sortear números aleatórios. O usuário escolhe quantos n�
 - Seção explicando como o sorteador funciona
 - Campos para a quantidade de números, o valor mínimo e o valor máximo
 - Opção "Não repetir número"
-- Animação de cada número sorteado (losango girando enquanto os números "rolam")
+- Animação de cada número sorteado (quadrado girando enquanto os números "rolam")
 - Resultado atualizado a cada novo sorteio ("1º resultado", "2º resultado"...), com botão "Sortear novamente"
 - Validações com mensagens amigáveis:
   - campos vazios
